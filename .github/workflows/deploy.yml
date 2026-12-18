@@ -174,5 +174,5 @@ jobs:
             echo "${{ secrets.ADMIN_CHAT_ID }}" | npx wrangler secret put ADMIN_CHAT_ID || true
           fi
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ cfut_BjvcmSD7VGaK4h7BWcYu8LGQc6YDmPROl1NQgxIHf8176025 }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ 3f2d0feea07151223cdaee40356a05f2 }}
