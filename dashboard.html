@@ -4,16 +4,16 @@
       <meta name="apple-mobile-web-app-capable" content="yes">
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
       <meta name="mobile-web-app-capable" content="yes">
-      <meta name="theme-color" content="#0B0F19">
+      <meta name="theme-color" content="#0B1020">
       <meta name="apple-mobile-web-app-title" content="Nahan">
       <meta name="format-detection" content="telephone=no">
       <meta name="msapplication-tap-highlight" content="no">
-      <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%233B82F6'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>N</text></svg>">
+      <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%238B5CF6'/><stop offset='100%25' stop-color='%2338BDF8'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(%23g)'/><text x='50' y='63' font-size='44' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>N</text></svg>">
       <title>Nahan Gateway</title>
-      <!-- Dithered Design System Typography: Space Grotesk (display), Open Sans (body), IBM Plex Mono (code/mono), Vazirmatn (fa) -->
+      <!-- Nahan Glass Typography: Inter (EN), Vazirmatn (FA), IBM Plex Mono (code/numbers) -->
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
       <script src="https://cdn.jsdelivr.net/gh/itsyebekhe/nahan@main/tailwindcss.js"></script>
       <script>
           tailwind.config = {
@@ -21,22 +21,22 @@
     theme: {
         extend: {
             fontFamily: {
-                sans: ['"Open Sans"', '"Vazirmatn"', 'sans-serif'],
-                display: ['"Space Grotesk"', 'sans-serif'],
+                sans: ['"Inter"', '"Vazirmatn"', 'system-ui', 'sans-serif'],
+                display: ['"Inter"', '"Vazirmatn"', 'system-ui', 'sans-serif'],
                 mono: ['"IBM Plex Mono"', 'monospace'],
                 fa: ['"Vazirmatn"', 'sans-serif']
             },
             colors: {
                 primary: 'var(--color-primary)',
+                'primary-hover': 'var(--color-primary-hover)',
                 secondary: 'var(--color-secondary)',
+                accent: 'var(--color-accent)',
                 success: 'var(--color-success)',
                 warning: 'var(--color-warning)',
                 danger: 'var(--color-danger)',
                 darkbg: 'var(--color-bg)',
                 darkcard: 'var(--color-surface)',
                 darkborder: 'var(--color-border)',
-                
-                // Map hardcoded colors in HTML to CSS vars
                 white: '#ffffff',
                 black: '#000000',
                 slate: {
@@ -51,15 +51,6 @@
                     800: 'var(--slate-800)',
                     900: 'var(--slate-900)',
                 }
-            },
-            borderRadius: {
-                sm: '4px',
-                md: '8px',
-                DEFAULT: '4px',
-                lg: '8px',
-                xl: '8px',
-                '2xl': '8px',
-                '3xl': '8px',
             }
         }
     }
@@ -68,386 +59,575 @@
       
   <style>
 :root {
-    /* Dithered Design System Tokens from DESIGN.md */
-    --color-primary: #3B82F6;
-    --color-primary-hover: #2563EB;
+    /* Nahan Glass — Light Glass Mode Tokens */
+    --color-primary: #7C3AED;
+    --color-primary-hover: #6D28D9;
     --color-secondary: #8B5CF6;
+    --color-accent: #0284C7;
     --color-success: #16A34A;
     --color-warning: #D97706;
     --color-danger: #DC2626;
-    --color-surface: #FFFFFF;
-    --color-text: #111827;
+    --color-surface: rgba(255, 255, 255, 0.78);
+    --color-surface-solid: #FFFFFF;
+    --color-text: #0F172A;
     --color-text-muted: #64748B;
-    --color-bg: #F8FAFC;
-    --color-bg-alt: #F1F5F9;
-    --color-border: #E2E8F0;
-
-    --dither-dot-color: rgba(59, 130, 246, 0.12);
-    --dither-grid-size: 8px;
+    --color-bg: #EEF2FF;
+    --color-bg-alt: rgba(241, 245, 249, 0.85);
+    --color-border: rgba(15, 23, 42, 0.10);
+    --glass-border: rgba(15, 23, 42, 0.09);
+    --glass-highlight: rgba(255, 255, 255, 0.9);
+    --glass-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.10), 0 1px 0 inset rgba(255, 255, 255, 0.85);
+    --glass-sidebar: rgba(255, 255, 255, 0.76);
+    --glass-input: rgba(255, 255, 255, 0.86);
+    --bg-gradient:
+        radial-gradient(ellipse 70% 55% at 15% 0%, rgba(139, 92, 246, 0.16), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 88% 12%, rgba(56, 189, 248, 0.18), transparent 62%),
+        radial-gradient(ellipse 60% 45% at 50% 100%, rgba(139, 92, 246, 0.08), transparent 65%),
+        linear-gradient(160deg, #F1F5FF 0%, #EEF2F9 52%, #E8F0FE 100%);
+    --dither-dot-color: rgba(124, 58, 237, 0.10);
 
     /* Light Mode slate mappings */
     --slate-50: #F8FAFC;
     --slate-100: #F1F5F9;
     --slate-200: #E2E8F0;
     --slate-300: #CBD5E1;
-    --slate-400: #94A3B8;
-    --slate-500: #64748B;
-    --slate-600: #475569;
-    --slate-700: #334155;
-    --slate-800: #1E293B;
-    --slate-900: #0F172A;
+    --slate-400: #64748B;
+    --slate-500: #475569;
+    --slate-600: #334155;
+    --slate-700: #1E293B;
+    --slate-800: #0F172A;
+    --slate-900: #020617;
 }
 html.dark {
-    --color-primary: #3B82F6;
-    --color-primary-hover: #2563EB;
-    --color-secondary: #8B5CF6;
-    --color-success: #16A34A;
-    --color-warning: #D97706;
-    --color-danger: #DC2626;
-    --color-surface: #111827;
-    --color-text: #F9FAFB;
-    --color-text-muted: #9CA3AF;
-    --color-bg: #0B0F19;
-    --color-bg-alt: #1F2937;
-    --color-border: #1F2937;
+    /* Nahan Glass — Dark Glassmorphism Primary Tokens */
+    --color-primary: #8B5CF6;
+    --color-primary-hover: #7C3AED;
+    --color-secondary: #A78BFA;
+    --color-accent: #38BDF8;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    --color-surface: rgba(255, 255, 255, 0.06);
+    --color-surface-solid: #111827;
+    --color-text: #F1F5F9;
+    --color-text-muted: #94A3B8;
+    --color-bg: #0B1020;
+    --color-bg-alt: rgba(17, 24, 39, 0.72);
+    --color-border: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.65), 0 1px 0 inset rgba(255, 255, 255, 0.07);
+    --glass-sidebar: rgba(11, 16, 32, 0.78);
+    --glass-input: rgba(11, 16, 32, 0.62);
+    --bg-gradient:
+        radial-gradient(ellipse 68% 50% at 12% 0%, rgba(139, 92, 246, 0.20), transparent 62%),
+        radial-gradient(ellipse 62% 48% at 92% 8%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(ellipse 58% 45% at 50% 100%, rgba(99, 102, 241, 0.12), transparent 64%),
+        linear-gradient(165deg, #0B1020 0%, #0E1528 50%, #111827 100%);
+    --dither-dot-color: rgba(139, 92, 246, 0.14);
 
-    --dither-dot-color: rgba(59, 130, 246, 0.2);
-
-    /* Dark Mode slate mappings */
-    --slate-50: #090D16;
-    --slate-100: #151B26;
-    --slate-200: #1F2937;
+    /* Dark Mode slate mappings — balanced contrast for glass surfaces */
+    --slate-50: rgba(255, 255, 255, 0.04);
+    --slate-100: rgba(255, 255, 255, 0.07);
+    --slate-200: rgba(255, 255, 255, 0.12);
     --slate-300: #CBD5E1;
     --slate-400: #94A3B8;
-    --slate-500: #64748B;
-    --slate-600: #9CA3AF;
-    --slate-700: #CBD5E1;
+    --slate-500: #94A3B8;
+    --slate-600: #CBD5E1;
+    --slate-700: #E2E8F0;
     --slate-800: #111827;
-    --slate-900: #0B0F19;
+    --slate-900: #0B1020;
 }
-/* Ocean Theme */
+
+/* Preserved Theme Variants — Adapted for Glass Surfaces */
 html[data-theme="ocean"] {
-    --color-primary: #0EA5E9;
-    --color-primary-hover: #0284C7;
+    --color-primary: #0284C7;
+    --color-primary-hover: #0369A1;
     --color-secondary: #8B5CF6;
+    --color-accent: #06B6D4;
     --color-bg: #F0F9FF;
-    --color-surface: #FFFFFF;
-    --color-bg-alt: #E0F2FE;
-    --color-border: #BAE6FD;
+    --color-surface: rgba(255, 255, 255, 0.80);
+    --color-surface-solid: #FFFFFF;
+    --color-bg-alt: rgba(224, 242, 254, 0.78);
+    --color-border: rgba(2, 132, 199, 0.18);
+    --glass-border: rgba(2, 132, 199, 0.18);
     --color-text: #0C4A6E;
     --color-text-muted: #0369A1;
-
-    --slate-50: #F0F9FF;
-    --slate-100: #E0F2FE;
-    --slate-200: #BAE6FD;
-    --slate-300: #7DD3FC;
-    --slate-400: #38BDF8;
-    --slate-500: #0EA5E9;
-    --slate-600: #0284C7;
-    --slate-700: #0369A1;
-    --slate-800: #075985;
-    --slate-900: #0C4A6E;
+    --bg-gradient:
+        radial-gradient(ellipse 68% 52% at 15% 0%, rgba(14, 165, 233, 0.18), transparent 65%),
+        radial-gradient(ellipse 60% 48% at 90% 12%, rgba(139, 92, 246, 0.12), transparent 60%),
+        linear-gradient(160deg, #F0F9FF 0%, #E0F2FE 100%);
+    --slate-50: #F0F9FF; --slate-100: #E0F2FE; --slate-200: #BAE6FD; --slate-300: #7DD3FC; --slate-400: #0369A1; --slate-500: #0369A1; --slate-600: #075985; --slate-700: #0C4A6E; --slate-800: #082F49; --slate-900: #082F49;
 }
 html[data-theme="ocean"].dark {
     --color-primary: #38BDF8;
     --color-primary-hover: #0EA5E9;
     --color-secondary: #A78BFA;
-    --color-bg: #031E30;
-    --color-surface: #072F49;
-    --color-bg-alt: #0C4A6E;
-    --color-border: #0C4A6E;
+    --color-accent: #22D3EE;
+    --color-bg: #041524;
+    --color-surface: rgba(14, 165, 233, 0.08);
+    --color-surface-solid: #07263D;
+    --color-bg-alt: rgba(7, 47, 73, 0.72);
+    --color-border: rgba(125, 211, 252, 0.16);
+    --glass-border: rgba(125, 211, 252, 0.16);
+    --glass-sidebar: rgba(4, 21, 36, 0.80);
+    --glass-input: rgba(4, 21, 36, 0.65);
     --color-text: #E0F2FE;
     --color-text-muted: #7DD3FC;
-
-    --slate-50: #031E30;
-    --slate-100: #072F49;
-    --slate-200: #0C4A6E;
-    --slate-300: #BAE6FD;
-    --slate-400: #7DD3FC;
-    --slate-500: #38BDF8;
-    --slate-600: #0EA5E9;
-    --slate-700: #BAE6FD;
-    --slate-800: #072F49;
-    --slate-900: #031E30;
+    --bg-gradient:
+        radial-gradient(ellipse 68% 50% at 12% 0%, rgba(56, 189, 248, 0.18), transparent 62%),
+        radial-gradient(ellipse 60% 48% at 90% 10%, rgba(139, 92, 246, 0.14), transparent 60%),
+        linear-gradient(165deg, #041524 0%, #07243A 55%, #0B1B2E 100%);
+    --slate-50: rgba(125, 211, 252, 0.04); --slate-100: rgba(125, 211, 252, 0.08); --slate-200: rgba(125, 211, 252, 0.16); --slate-300: #BAE6FD; --slate-400: #7DD3FC; --slate-500: #7DD3FC; --slate-600: #BAE6FD; --slate-700: #E0F2FE; --slate-800: #072F49; --slate-900: #031E30;
 }
-/* Forest Theme */
 html[data-theme="forest"] {
     --color-primary: #16A34A;
     --color-primary-hover: #15803D;
     --color-secondary: #3B82F6;
+    --color-accent: #10B981;
     --color-bg: #F0FDF4;
-    --color-surface: #FFFFFF;
-    --color-bg-alt: #DCFCE7;
-    --color-border: #BBF7D0;
+    --color-surface: rgba(255, 255, 255, 0.80);
+    --color-surface-solid: #FFFFFF;
+    --color-bg-alt: rgba(220, 252, 231, 0.78);
+    --color-border: rgba(22, 163, 74, 0.18);
+    --glass-border: rgba(22, 163, 74, 0.18);
     --color-text: #022C22;
     --color-text-muted: #15803D;
-
-    --slate-50: #F0FDF4;
-    --slate-100: #DCFCE7;
-    --slate-200: #BBF7D0;
-    --slate-300: #86EFAC;
-    --slate-400: #4ADE80;
-    --slate-500: #22C55E;
-    --slate-600: #16A34A;
-    --slate-700: #15803D;
-    --slate-800: #166534;
-    --slate-900: #14532D;
+    --bg-gradient:
+        radial-gradient(ellipse 68% 52% at 15% 0%, rgba(34, 197, 94, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 48% at 90% 12%, rgba(56, 189, 248, 0.12), transparent 60%),
+        linear-gradient(160deg, #F0FDF4 0%, #DCFCE7 100%);
+    --slate-50: #F0FDF4; --slate-100: #DCFCE7; --slate-200: #BBF7D0; --slate-300: #86EFAC; --slate-400: #15803D; --slate-500: #15803D; --slate-600: #166534; --slate-700: #14532D; --slate-800: #052E16; --slate-900: #022C22;
 }
 html[data-theme="forest"].dark {
-    --color-primary: #34D399;
-    --color-primary-hover: #10B981;
+    --color-primary: #22C55E;
+    --color-primary-hover: #16A34A;
     --color-secondary: #60A5FA;
-    --color-bg: #021A11;
-    --color-surface: #042F1D;
-    --color-bg-alt: #064E3B;
-    --color-border: #064E3B;
+    --color-accent: #34D399;
+    --color-bg: #031710;
+    --color-surface: rgba(34, 197, 94, 0.07);
+    --color-surface-solid: #052B1C;
+    --color-bg-alt: rgba(6, 78, 59, 0.72);
+    --color-border: rgba(134, 239, 172, 0.15);
+    --glass-border: rgba(134, 239, 172, 0.15);
+    --glass-sidebar: rgba(3, 23, 16, 0.80);
+    --glass-input: rgba(3, 23, 16, 0.65);
     --color-text: #DCFCE7;
     --color-text-muted: #86EFAC;
-
-    --slate-50: #021A11;
-    --slate-100: #042F1D;
-    --slate-200: #064E3B;
-    --slate-300: #BBF7D0;
-    --slate-400: #86EFAC;
-    --slate-500: #4ADE80;
-    --slate-600: #22C55E;
-    --slate-700: #BBF7D0;
-    --slate-800: #042F1D;
-    --slate-900: #021A11;
+    --bg-gradient:
+        radial-gradient(ellipse 68% 50% at 12% 0%, rgba(34, 197, 94, 0.16), transparent 62%),
+        radial-gradient(ellipse 60% 48% at 90% 10%, rgba(56, 189, 248, 0.12), transparent 60%),
+        linear-gradient(165deg, #031710 0%, #05281A 55%, #071C19 100%);
+    --slate-50: rgba(134, 239, 172, 0.04); --slate-100: rgba(134, 239, 172, 0.08); --slate-200: rgba(134, 239, 172, 0.15); --slate-300: #BBF7D0; --slate-400: #86EFAC; --slate-500: #86EFAC; --slate-600: #BBF7D0; --slate-700: #DCFCE7; --slate-800: #042F1D; --slate-900: #021A11;
 }
-/* Sunset Theme */
 html[data-theme="sunset"] {
-    --color-primary: #F43F5E;
-    --color-primary-hover: #E11D48;
+    --color-primary: #E11D48;
+    --color-primary-hover: #BE123C;
     --color-secondary: #8B5CF6;
+    --color-accent: #F59E0B;
     --color-bg: #FFF5F5;
-    --color-surface: #FFFFFF;
-    --color-bg-alt: #FFE3E3;
-    --color-border: #FFC9C9;
+    --color-surface: rgba(255, 255, 255, 0.80);
+    --color-surface-solid: #FFFFFF;
+    --color-bg-alt: rgba(255, 227, 227, 0.78);
+    --color-border: rgba(225, 29, 72, 0.18);
+    --glass-border: rgba(225, 29, 72, 0.18);
     --color-text: #4C0519;
-    --color-text-muted: #E03131;
-
-    --slate-50: #FFF5F5;
-    --slate-100: #FFE3E3;
-    --slate-200: #FFC9C9;
-    --slate-300: #FFA8A8;
-    --slate-400: #FF8787;
-    --slate-500: #FF6B6B;
-    --slate-600: #FA5252;
-    --slate-700: #E03131;
-    --slate-800: #C92A2A;
-    --slate-900: #4C0519;
+    --color-text-muted: #BE123C;
+    --bg-gradient:
+        radial-gradient(ellipse 68% 52% at 15% 0%, rgba(244, 63, 94, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 48% at 90% 12%, rgba(139, 92, 246, 0.12), transparent 60%),
+        linear-gradient(160deg, #FFF5F5 0%, #FFE4E6 100%);
+    --slate-50: #FFF5F5; --slate-100: #FFE4E6; --slate-200: #FECDD3; --slate-300: #FDA4AF; --slate-400: #BE123C; --slate-500: #BE123C; --slate-600: #9F1239; --slate-700: #881337; --slate-800: #4C0519; --slate-900: #4C0519;
 }
 html[data-theme="sunset"].dark {
     --color-primary: #FB7185;
     --color-primary-hover: #F43F5E;
     --color-secondary: #C084FC;
-    --color-bg: #1F030A;
-    --color-surface: #3B0713;
-    --color-bg-alt: #5C091F;
-    --color-border: #5C091F;
+    --color-accent: #FBBF24;
+    --color-bg: #1B060D;
+    --color-surface: rgba(251, 113, 133, 0.08);
+    --color-surface-solid: #300A16;
+    --color-bg-alt: rgba(76, 5, 25, 0.72);
+    --color-border: rgba(253, 164, 175, 0.16);
+    --glass-border: rgba(253, 164, 175, 0.16);
+    --glass-sidebar: rgba(27, 6, 13, 0.80);
+    --glass-input: rgba(27, 6, 13, 0.65);
     --color-text: #FFE4E6;
-    --color-text-muted: #FFA8A8;
-
-    --slate-50: #1F030A;
-    --slate-100: #3B0713;
-    --slate-200: #5C091F;
-    --slate-300: #FFC9C9;
-    --slate-400: #FFA8A8;
-    --slate-500: #FF8787;
-    --slate-600: #FF6B6B;
-    --slate-700: #FFC9C9;
-    --slate-800: #3B0713;
-    --slate-900: #1F030A;
+    --color-text-muted: #FDA4AF;
+    --bg-gradient:
+        radial-gradient(ellipse 68% 50% at 12% 0%, rgba(244, 63, 94, 0.20), transparent 62%),
+        radial-gradient(ellipse 60% 48% at 90% 10%, rgba(168, 85, 247, 0.16), transparent 60%),
+        linear-gradient(165deg, #1B060D 0%, #270A17 55%, #160A1F 100%);
+    --slate-50: rgba(253, 164, 175, 0.04); --slate-100: rgba(253, 164, 175, 0.08); --slate-200: rgba(253, 164, 175, 0.16); --slate-300: #FECDD3; --slate-400: #FDA4AF; --slate-500: #FDA4AF; --slate-600: #FECDD3; --slate-700: #FFE4E6; --slate-800: #3B0713; --slate-900: #1F030A;
 }
-/* Dracula Theme */
 html[data-theme="dracula"] {
     --color-primary: #BD93F9;
     --color-primary-hover: #A774EE;
     --color-secondary: #FF79C6;
-    --color-bg: #1E1F29;
-    --color-surface: #282A36;
-    --color-bg-alt: #44475A;
-    --color-border: #44475A;
+    --color-accent: #8BE9FD;
+    --color-bg: #181924;
+    --color-surface: rgba(255, 255, 255, 0.06);
+    --color-surface-solid: #282A36;
+    --color-bg-alt: rgba(40, 42, 54, 0.80);
+    --color-border: rgba(189, 147, 249, 0.18);
+    --glass-border: rgba(189, 147, 249, 0.18);
+    --glass-sidebar: rgba(24, 25, 36, 0.82);
+    --glass-input: rgba(24, 25, 36, 0.65);
     --color-text: #F8F8F2;
-    --color-text-muted: #6272A4;
-
-    --slate-50: #1E1F29;
-    --slate-100: #282A36;
-    --slate-200: #44475A;
-    --slate-300: #F8F8F2;
-    --slate-400: #6272A4;
-    --slate-500: #BD93F9;
-    --slate-600: #FF79C6;
-    --slate-700: #F8F8F2;
-    --slate-800: #282A36;
-    --slate-900: #1E1F29;
+    --color-text-muted: #9BA8CC;
+    --bg-gradient:
+        radial-gradient(ellipse 68% 50% at 12% 0%, rgba(189, 147, 249, 0.18), transparent 62%),
+        radial-gradient(ellipse 60% 48% at 90% 10%, rgba(139, 233, 253, 0.12), transparent 60%),
+        linear-gradient(165deg, #181924 0%, #212232 55%, #191A25 100%);
+    --slate-50: rgba(255, 255, 255, 0.04); --slate-100: rgba(255, 255, 255, 0.08); --slate-200: rgba(189, 147, 249, 0.18); --slate-300: #F8F8F2; --slate-400: #9BA8CC; --slate-500: #9BA8CC; --slate-600: #D8DCEB; --slate-700: #F8F8F2; --slate-800: #282A36; --slate-900: #181924;
 }
 
-html[lang="fa"] body, html[lang="fa"] body *:not(.font-mono) {
-    font-family: 'Vazirmatn', sans-serif !important;
-}
-
+/* Typography — Full EN (Inter) & FA (Vazirmatn) Support */
 body {
-    background: var(--color-bg);
+    background: var(--bg-gradient);
+    background-attachment: fixed;
     color: var(--color-text);
-    font-family: 'Open Sans', 'Vazirmatn', sans-serif;
-    transition: background 0.2s ease, color 0.2s ease;
+    font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.2s ease;
+}
+
+html[lang="fa"] body,
+html[lang="fa"] body *:not(.font-mono):not(code):not(pre):not(#app-version):not(#top-version-badge) {
+    font-family: 'Vazirmatn', system-ui, sans-serif !important;
 }
 
 h1, h2, h3, h4, h5, #view-title, .font-display {
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-weight: 700;
+    font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+}
+html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3, html[lang="fa"] h4, html[lang="fa"] h5, html[lang="fa"] #view-title {
+    letter-spacing: 0;
 }
 
+.font-mono, #app-version, #top-version-badge, code, pre,
+#ov-total-users, #ov-active-users, #ov-paused-users, #ov-auto-disabled, #ov-expired-users,
+#ov-total-traffic, #ov-today-traffic, #ov-total-reqs, #ov-today-reqs, #ov-active-conns,
+#net-ip, #net-colo, #ping-time, #ping-port {
+    font-variant-numeric: tabular-nums;
+}
 .font-mono, #app-version, #top-version-badge, code, pre {
     font-family: 'IBM Plex Mono', monospace !important;
 }
 
-/* Dithered Dot Matrix Patterns */
+/* Subtle ambient glass texture */
 .dither-bg {
-    background-image: radial-gradient(circle, var(--dither-dot-color) 1.2px, transparent 1.2px);
-    background-size: var(--dither-grid-size) var(--dither-grid-size);
-}
-.dither-dense {
-    background-image: radial-gradient(circle, var(--dither-dot-color) 1.5px, transparent 1.5px);
-    background-size: 6px 6px;
+    background: var(--bg-gradient);
 }
 
-/* Strict 4px and 8px radii constraints from DESIGN.md */
-.rounded-3xl, .rounded-2xl, .rounded-xl {
-    border-radius: 8px !important;
-}
-.rounded-lg, .rounded {
-    border-radius: 4px !important;
+/* Nahan Glass Surface Helper & Automatic Glass Upgrade for Dashboard Panels */
+.glass-panel,
+#view-overview > div > div,
+#view-network > div > div,
+#view-network > .rounded-3xl,
+#view-settings > div,
+#view-settings .rounded-3xl,
+#view-advanced [data-accordion],
+#view-logs > div,
+#view-help > div,
+#view-users > .rounded-3xl,
+#view-add-user > div,
+#view-edit-user > div {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--glass-shadow);
+    border-color: var(--glass-border);
 }
 
-/* Form styling with high contrast and 4px radius */
-input[type="text"]:not(.login-input), input[type="password"]:not(.login-input), select, textarea {
-    background-color: var(--slate-100) !important;
-    color: var(--slate-900) !important;
-    border-color: var(--slate-200) !important;
-    transition: all 0.2s;
-    border-radius: 4px !important;
+#view-overview > div > div,
+#view-network > .grid > div,
+#view-advanced [data-accordion] {
+    background: var(--color-surface);
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
-input[type="text"]:not(.login-input):focus, input[type="password"]:not(.login-input):focus, select:focus, textarea:focus {
+
+#view-overview > div > div:hover,
+#view-network > .grid > div:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 38%, var(--glass-border));
+}
+
+/* Glass ambient orbs behind Login & App */
+.glass-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Polished Form Controls */
+input[type="text"]:not(.login-input),
+input[type="password"]:not(.login-input),
+input[type="number"]:not(.login-input),
+input[type="date"]:not(.login-input),
+input[type="url"]:not(.login-input),
+select,
+textarea {
+    background-color: var(--glass-input) !important;
+    color: var(--color-text) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 10px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+input[type="text"]:not(.login-input):focus,
+input[type="password"]:not(.login-input):focus,
+input[type="number"]:not(.login-input):focus,
+input[type="date"]:not(.login-input):focus,
+input[type="url"]:not(.login-input):focus,
+select:focus,
+textarea:focus {
     border-color: var(--color-primary) !important;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25) !important;
-}
-html.dark input[type="text"]:not(.login-input), html.dark input[type="password"]:not(.login-input), html.dark select, html.dark textarea {
-    background-color: var(--slate-100) !important;
-    color: var(--slate-300) !important;
-    border-color: var(--slate-200) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent) !important;
+    outline: none;
 }
 select option {
-    background-color: var(--slate-50) !important;
-    color: var(--slate-900) !important;
+    background-color: var(--color-surface-solid) !important;
+    color: var(--color-text) !important;
 }
-html.dark select option {
-    background-color: var(--slate-100) !important;
-    color: var(--slate-300) !important;
-}
-
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
-[data-accordion-content] { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
 
 .login-input {
-    background-color: var(--color-bg-alt) !important;
-    border-color: var(--color-border) !important;
+    background-color: var(--glass-input) !important;
+    border: 1px solid var(--glass-border) !important;
     color: var(--color-text) !important;
-    border-radius: 4px !important;
+    border-radius: 12px !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .login-input:focus {
     border-color: var(--color-primary) !important;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 26%, transparent) !important;
+    outline: none;
 }
 
-.btn-top-bar {
-    border-radius: 4px !important;
+/* Primary Buttons Gradient Polish */
+.login-btn,
+.mobile-save-bar button[onclick="doSave()"] {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #6366F1 55%, var(--color-accent) 100%) !important;
+    box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--color-primary) 60%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: transform 0.15s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
+.login-btn:hover,
+.mobile-save-bar button[onclick="doSave()"]:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+}
+.login-btn:active,
+.mobile-save-bar button[onclick="doSave()"]:active {
+    transform: translateY(0);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--color-primary) 55%, transparent); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+[data-accordion-content] { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; }
+
+/* Glass Top Controls & Navigation */
+.btn-top-bar {
+    background: var(--color-surface) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 10px !important;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+}
+.btn-top-bar:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 50%, var(--glass-border)) !important;
+    transform: translateY(-1px);
+}
+
+.glass-sidebar {
+    background: var(--glass-sidebar);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-inline-end: 1px solid var(--glass-border);
+}
+.glass-header {
+    background: var(--glass-sidebar);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--glass-border);
+}
+.glass-save-bar {
+    background: var(--glass-sidebar);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--glass-border);
+}
+
 .nav-item {
-    border-radius: 4px !important;
-    transition: background 0.15s, color 0.15s;
+    border-radius: 12px !important;
+    border: 1px solid transparent;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.nav-item:hover {
+    background: var(--color-surface);
+    border-color: var(--glass-border);
 }
 .nav-item.active {
-    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-    color: var(--color-primary) !important;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 22%, transparent), color-mix(in srgb, var(--color-accent) 12%, transparent));
+    color: var(--color-text) !important;
+    border-color: color-mix(in srgb, var(--color-primary) 42%, transparent);
     border-inline-start: 3px solid var(--color-primary);
+    box-shadow: 0 6px 20px -10px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+.nav-item.active svg {
+    color: var(--color-accent);
+}
+
+/* Mobile Bottom Nav — Scrollable Glass Dock (fixes 8-tab crowding) */
+.mobile-bottom-nav {
+    background: var(--glass-sidebar);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: 0 -8px 28px -12px rgba(0, 0, 0, 0.35);
+}
+.mobile-nav-item {
+    position: relative;
+    transition: color 0.18s ease, background 0.18s ease;
+    border-radius: 12px;
+}
+.mobile-nav-item.active {
+    color: var(--color-accent) !important;
+    background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+.mobile-nav-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
 }
 
 /* Accessibility: WCAG 2.2 AA visible focus rings */
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 2px solid var(--color-primary) !important;
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--color-accent) !important;
     outline-offset: 2px !important;
 }
 
-/* Animations */
+/* Animations (respecting prefers-reduced-motion) */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 500px; } }
 @keyframes scaleIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
-.animate-fade-in { animation: fadeIn 0.25s ease-out; }
-.animate-slide-down { animation: slideDown 0.25s ease-out; overflow: hidden; }
-.animate-scale-in { animation: scaleIn 0.2s ease-out; }
+.animate-fade-in, .fade-in { animation: fadeIn 0.22s ease-out; }
+.animate-slide-down { animation: slideDown 0.22s ease-out; overflow: hidden; }
+.animate-scale-in { animation: scaleIn 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Native touch feedback */
+.native-press:active { transform: scale(0.985); }
+
+/* Keep QR modal inner frame strictly white for camera scannability */
+#qr-modal #qr-modal-img {
+    background: #FFFFFF;
+}
+.qr-scan-frame {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Fix dark-mode readability of hardcoded white cards inside modals/containers */
+html.dark .bg-slate-800 {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+html.dark .modal-glass,
+html.dark #confirm-modal > div,
+html.dark #qr-modal > div,
+html.dark #modal-version-update > div,
+html.dark #modal-add-node > div {
+    background: rgba(15, 23, 42, 0.90) !important;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.72);
+}
+html:not(.dark) #confirm-modal > div,
+html:not(.dark) #qr-modal > div,
+html:not(.dark) #modal-version-update > div,
+html:not(.dark) #modal-add-node > div {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
 </style></head>
-  <body class="text-[var(--color-text)] h-[100dvh] flex flex-col md:flex-row overflow-hidden selection:bg-primary selection:text-white transition-colors duration-200 bg-[var(--color-bg)]">
+  <body class="text-[var(--color-text)] h-[100dvh] flex flex-col md:flex-row overflow-hidden selection:bg-primary selection:text-white transition-colors duration-200">
 
       <!-- Global Controls -->
-      <div class="fixed top-4 end-4 md:top-5 md:end-5 flex items-center gap-2 z-50">
-          <span id="top-version-badge" class="hidden md:inline-block px-2.5 py-1 rounded-[4px] text-[11px] font-mono font-bold" style="background: color-mix(in srgb, var(--color-primary) 12%, transparent); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent); color: var(--color-primary);">v__CURRENT_VERSION__</span>
-          <a href="https://github.com/itsyebekhe/nahan" id="github-link-btn" target="_blank" class="hidden md:inline-flex btn-top-bar p-2 rounded-[4px] transition-all" style="background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text-muted);" title="GitHub Repository">
+      <div class="fixed top-3 end-3 md:top-5 md:end-6 flex items-center gap-2 z-50">
+          <span id="top-version-badge" class="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold" style="background: color-mix(in srgb, var(--color-primary) 15%, transparent); border: 1px solid color-mix(in srgb, var(--color-primary) 34%, transparent); color: var(--color-accent);">v__CURRENT_VERSION__</span>
+          <a href="https://github.com/itsyebekhe/nahan" id="github-link-btn" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex btn-top-bar p-2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]" title="GitHub Repository" aria-label="GitHub Repository">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
           </a>
-          <button onclick="toggleLang()" id="lang-toggle" class="btn-top-bar px-2.5 py-1 rounded-[4px] text-xs font-bold transition-all font-mono" style="background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text);">EN</button>
-          <button onclick="toggleTheme()" class="btn-top-bar p-2 rounded-[4px] transition-all" style="background: var(--color-surface); border: 1px solid var(--color-border); color: #f59e0b;" title="Toggle Theme">
+          <button onclick="toggleLang()" id="lang-toggle" class="btn-top-bar px-3 py-1.5 text-xs font-bold font-mono text-[var(--color-text)]" aria-label="Toggle Language">EN</button>
+          <button onclick="toggleTheme()" class="btn-top-bar p-2 text-amber-400" title="Toggle Theme" aria-label="Toggle Theme">
               <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-              <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+              <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
           </button>
-          <button onclick="logout()" id="btn-logout-mob" class="hidden md:hidden p-2 rounded-[4px] transition-all" style="background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.25);color:#f87171;" title="Logout">
+          <button onclick="logout()" id="btn-logout-mob" class="hidden md:hidden p-2 rounded-lg transition-all" style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.32);color:#F87171;" title="Logout" aria-label="Logout">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
           </button>
       </div>
 
-      <!-- LOGIN SCREEN WITH DITHERED RETRO-MODERN AESTHETIC -->
-      <div id="login-box" class="absolute inset-0 flex items-center justify-center p-4 z-40 overflow-hidden dither-bg" style="background-color: var(--color-bg);">
-          <div class="relative w-full max-w-sm">
-              
-              <div class="text-center mb-6">
-                  <div class="relative inline-flex items-center justify-center mb-4">
-                      <div class="lock-pulse relative w-16 h-16 rounded-[8px] flex items-center justify-center" style="background: var(--color-surface); border: 2px solid var(--color-primary); box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);">
-                          <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+      <!-- LOGIN SCREEN — NAHAN GLASS -->
+      <div id="login-box" class="absolute inset-0 flex items-center justify-center p-4 z-40 overflow-hidden dither-bg">
+          <div class="glass-orb w-80 h-80 -top-20 -start-20" style="background: rgba(139, 92, 246, 0.28);"></div>
+          <div class="glass-orb w-72 h-72 -bottom-16 -end-16" style="background: rgba(56, 189, 248, 0.22);"></div>
+          <div class="relative z-10 w-full max-w-sm">
+              <div class="text-center mb-7">
+                  <div class="inline-flex items-center justify-center mb-4">
+                      <div class="relative w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-xl" style="background: linear-gradient(135deg, var(--color-primary) 0%, #6366F1 55%, var(--color-accent) 100%); box-shadow: 0 12px 32px -10px color-mix(in srgb, var(--color-primary) 65%, transparent);">
+                          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                       </div>
                   </div>
-                  <h2 class="text-2xl font-display font-bold" style="color: var(--color-text);" data-i18n="title">Nahan Gateway</h2>
-                  <p class="text-xs mt-1 font-mono" style="color: var(--color-text-muted);">Cloudflare Tunnel & Gateway Management</p>
+                  <h2 class="text-2xl font-display font-extrabold tracking-tight" style="color: var(--color-text);" data-i18n="title">Nahan Gateway</h2>
+                  <p class="text-xs mt-1.5 font-mono" style="color: var(--color-text-muted);">Cloudflare Tunnel &amp; Gateway Management</p>
               </div>
-              <div class="rounded-[8px] p-px" style="background: var(--color-border); box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
-                  <div class="rounded-[8px] p-6 sm:p-7" style="background: var(--color-surface); border: 1px solid var(--color-border);">
-                      <div class="flex items-center gap-2 mb-5 pb-4" style="border-bottom: 1px solid var(--color-border);">
-                          <span class="w-2 h-2 rounded-[2px] flex-shrink-0" style="background:#16A34A;box-shadow:0 0 6px #16A34A;"></span>
-                          <span class="text-xs text-green-600 dark:text-green-400 font-semibold" data-i18n="system_online">System online</span>
-                          <span class="flex-1"></span>
-                          <span class="text-[11px] font-mono" style="color: var(--color-text-muted);">TLS Encrypted</span>
-                      </div>
-                      __HAS_DB_WARNING__
-                      <div class="mb-4">
-                          <label class="block text-xs font-semibold mb-2" style="color: var(--color-text-muted);" data-i18n="login_password">Password</label>
-                          <div class="relative">
-                              <div class="absolute inset-y-0 start-0 flex items-center ps-3 text-primary">
-                                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
-                              </div>
-                              <input type="password" id="pwd" data-i18n="pass_ph" placeholder="Enter your password" class="login-input w-full ps-10 pe-10 py-2.5 text-xs rounded-[4px] outline-none transition-all font-mono">
-                              <button type="button" onclick="const n=document.getElementById('pwd');n.type=n.type==='password'?'text':'password'" class="eye-btn absolute inset-y-0 end-0 flex items-center px-3 transition-colors" style="color: var(--color-primary); opacity: 0.7;" aria-label="Toggle password visibility">
-                                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                              </button>
-                          </div>
-                      </div>
-                      <p id="err-msg" class="hidden text-xs mb-3 flex items-center gap-1.5 px-3 py-2 rounded-[4px]" style="background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.3);color:#DC2626;"><span>⚠️</span><span data-i18n="err_pass">Wrong password, please try again.</span></p>
-                      <button onclick="doLogin()" class="login-btn w-full py-2.5 rounded-[4px] font-display font-bold text-xs relative overflow-hidden transition-all bg-primary hover:bg-blue-600 text-white shadow-sm" data-i18n="login_btn">
-                          Sign In
-                      </button>
+              <div class="rounded-2xl p-6 sm:p-7" style="background: var(--color-surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);">
+                  <div class="flex items-center gap-2 mb-5 pb-4" style="border-bottom: 1px solid var(--glass-border);">
+                      <span class="text-xs text-emerald-500 dark:text-emerald-400 font-semibold" data-i18n="system_online">System online</span>
+                      <span class="flex-1"></span>
+                      <span class="text-[11px] font-mono" style="color: var(--color-text-muted);">TLS Encrypted</span>
                   </div>
+                  __HAS_DB_WARNING__
+                  <div class="mb-4">
+                      <label for="pwd" class="block text-xs font-semibold mb-2" style="color: var(--color-text-muted);" data-i18n="login_password">Password</label>
+                      <div class="relative">
+                          <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 text-primary pointer-events-none">
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                          </div>
+                          <input type="password" id="pwd" data-i18n="pass_ph" placeholder="Enter your password" class="login-input w-full ps-10 pe-11 py-3 text-xs outline-none transition-all font-mono">
+                          <button type="button" onclick="const n=document.getElementById('pwd');n.type=n.type==='password'?'text':'password'" class="eye-btn absolute inset-y-0 end-0 flex items-center px-3.5 transition-colors text-[var(--color-text-muted)] hover:text-primary" aria-label="Toggle password visibility">
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                          </button>
+                      </div>
+                  </div>
+                  <p id="err-msg" class="hidden text-xs mb-3 flex items-center gap-1.5 px-3 py-2.5 rounded-xl" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.32);color:#F87171;"><span>⚠️</span><span data-i18n="err_pass">Wrong password, please try again.</span></p>
+                  <button onclick="doLogin()" class="login-btn w-full py-3 rounded-xl font-display font-bold text-xs relative overflow-hidden text-white" data-i18n="login_btn">
+                      Sign In
+                  </button>
               </div>
           </div>
       </div>
@@ -456,12 +636,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       <div id="dash-box" class="hidden w-full h-full flex-col md:flex-row relative dash-box-native" style="padding-top: env(safe-area-inset-top, 0px);">
 
           <!-- SIDEBAR (Desktop) -->
-          <aside class="hidden md:flex w-64 bg-[var(--color-surface)]  border-e border-slate-200 dark:border-darkborder flex-col z-20 shrink-0">
-              <div class="flex items-center p-6 border-b border-slate-100 dark:border-darkborder/50">
-                  <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-primary flex items-center justify-center me-3 shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+          <aside class="hidden md:flex w-64 glass-sidebar flex-col z-20 shrink-0">
+              <div class="flex items-center p-6 border-b border-[var(--glass-border)]">
+                  <div class="w-10 h-10 rounded-xl text-white flex items-center justify-center me-3 shrink-0 shadow-md" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
                   <div class="flex flex-col">
-                      <h1 class="font-black text-xl leading-none" data-i18n="title">Nahan</h1>
-                      <span id="app-version" class="text-[10px] font-mono text-slate-400 mt-1 font-semibold">v__CURRENT_VERSION__</span>
+                      <h1 class="font-extrabold text-xl leading-none" data-i18n="title">Nahan</h1>
+                      <span id="app-version" class="text-[10px] font-mono text-[var(--color-text-muted)] mt-1 font-semibold">v__CURRENT_VERSION__</span>
                   </div>
               </div>
               <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
@@ -508,8 +688,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
           <!-- MAIN CONTENT AREA -->
           <main class="flex-1 flex flex-col h-full overflow-hidden">
-              <header class="h-14 md:h-24 shrink-0 flex items-center px-4 md:px-10 z-10 pt-[env(safe-area-inset-top,0px)] md:pt-0 bg-[var(--color-surface)] backdrop-blur-xl border-b border-[var(--color-border)]">
-                  <h2 id="view-title" class="text-lg md:text-3xl font-black text-slate-800 dark:text-white mt-0 md:mt-2">Overview</h2>
+              <header class="h-14 md:h-20 shrink-0 flex items-center px-4 md:px-10 pe-36 md:pe-64 z-10 glass-header">
+                  <h2 id="view-title" class="text-lg md:text-2xl font-extrabold text-[var(--color-text)] truncate">Overview</h2>
               </header>
 
               <!-- Scrollable Content -->
@@ -687,32 +867,32 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
                       <!-- NETWORK/METRICS VIEW -->
                       <div id="view-network" class="hidden space-y-6">
-                            <div class="bg-[var(--color-surface)]/70 /70 backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-white/20 dark:border-white/10 mb-6">
+                            <div class="bg-[var(--color-surface)] backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-[var(--glass-border)] mb-6">
                               <h3 class="text-sm uppercase font-bold text-slate-500 tracking-wider mb-4" data-i18n="metrics_live">Live Profile Usage</h3>
                               <div id="usage-metrics-container" class="flex flex-col">
                                   <p class="text-xs text-slate-400 text-center py-4" data-i18n="no_metrics">No active connection data yet.</p>
                               </div>
                           </div>
                           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-darkborder relative overflow-hidden group">
-                                  <svg class="w-8 h-8 text-blue-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-[var(--glass-border)] relative overflow-hidden group">
+                                  <svg class="w-8 h-8 text-sky-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
                                   <p class="text-xs uppercase font-bold text-slate-400 mb-1" data-i18n="stat_ip">Origin IP</p>
                                   <p id="net-ip" class="text-xl md:text-2xl font-black font-mono">...</p>
                               </div>
-                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-darkborder relative overflow-hidden group">
-                                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-[var(--glass-border)] relative overflow-hidden group">
+                                  <svg class="w-8 h-8 text-violet-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
                                   <p class="text-xs uppercase font-bold text-slate-400 mb-1" data-i18n="stat_dc">Edge Node</p>
                                   <p id="net-colo" class="text-xl md:text-2xl font-black font-mono">...</p>
                               </div>
-                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-darkborder relative overflow-hidden group sm:col-span-2 lg:col-span-1">
-                                  <svg class="w-8 h-8 text-purple-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-[var(--glass-border)] relative overflow-hidden group sm:col-span-2 lg:col-span-1">
+                                  <svg class="w-8 h-8 text-purple-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                   <p class="text-xs uppercase font-bold text-slate-400 mb-1" data-i18n="stat_loc">Data Region</p>
                                   <p id="net-loc" class="text-lg font-bold truncate">...</p>
                               </div>
-                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-darkborder relative overflow-hidden group sm:col-span-2 lg:col-span-1">
-                                  <svg class="w-8 h-8 text-blue-500 mb-4" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l-4-2"></path></svg>
+                              <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-[var(--glass-border)] relative overflow-hidden group sm:col-span-2 lg:col-span-1">
+                                  <svg class="w-8 h-8 text-cyan-400 mb-4" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l-4-2"></path></svg>
                                   <p class="text-xs uppercase font-bold text-slate-400 mb-1" data-i18n="stat_datetime">Date Time</p>
-                                  <p id="net-datetime" class="text-lg font-bold truncate text-center" dir="rtl">...</p>
+                                  <p id="net-datetime" class="text-lg font-bold truncate text-start" dir="rtl">...</p>
                               </div>
                               <!-- Diagnostics Segment -->
                               <div class="bg-[var(--color-surface)]  p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-darkborder relative overflow-hidden group sm:col-span-2 lg:col-span-3">
@@ -749,7 +929,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
                       <!-- SETTINGS VIEW -->
                       <div id="view-settings" class="hidden">
-                          <div class="bg-[var(--color-surface)]/70 /70 backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-white/20 dark:border-white/10 grid grid-cols-1 gap-5">
+                          <div class="bg-[var(--color-surface)] backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-[var(--glass-border)] grid grid-cols-1 gap-5">
                               <div class="space-y-1 mb-4">
         <label class="block text-sm font-bold text-slate-600 dark:text-slate-300 ms-1 mb-1 flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
@@ -941,7 +1121,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
                                 </div>
 
                                 <!-- API Keys Management -->
-                                <div class="bg-[var(--color-surface)]/70 /70 backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-white/20 dark:border-white/10 md:col-span-2 space-y-4">
+                                <div class="bg-[var(--color-surface)] backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-[var(--glass-border)] md:col-span-2 space-y-4">
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
@@ -962,7 +1142,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
                                 </div>
 
                                 <!-- Import/Export Config Area -->
-                               <div class="bg-[var(--color-surface)]/70 /70 backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-white/20 dark:border-white/10 md:col-span-2 space-y-4">
+                               <div class="bg-[var(--color-surface)] backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-[var(--glass-border)] md:col-span-2 space-y-4">
                                   <h3 class="text-sm uppercase font-bold text-slate-400 tracking-wider" data-i18n="backup_restore_title">Backup &amp; Restore</h3>
                                   <div class="flex flex-col sm:flex-row gap-4">
                                       <button onclick="exportConfig()" class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl transition-colors text-sm" data-i18n="export_btn">
@@ -1272,8 +1452,10 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                                       </div>
                                       <div>
                                           <label class="block text-xs font-bold text-slate-500 mb-1" data-i18n="add_node_apikey">API Key</label>
-                                          <input type="password" id="add-node-apikey" placeholder="nahan_..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm font-mono pe-12">
-                                          <button type="button" onclick="const n=document.getElementById('add-node-apikey');n.type=n.type==='password'?'text':'password'" class="absolute end-14 mt-[-36px] px-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">👁️</button>
+                                          <div class="relative">
+                                              <input type="password" id="add-node-apikey" placeholder="nahan_..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm font-mono pe-12">
+                                              <button type="button" onclick="const n=document.getElementById('add-node-apikey');n.type=n.type==='password'?'text':'password'" class="absolute inset-y-0 end-0 flex items-center px-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Toggle API key visibility">👁️</button>
+                                          </div>
                                       </div>
                                   </div>
                                   <div class="px-6 py-4 border-t border-slate-200 dark:border-darkborder flex justify-end gap-2">
@@ -1840,7 +2022,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
 
                       <!-- LOGS VIEW -->
                       <div id="view-logs" class="hidden space-y-6">
-                          <div class="bg-[var(--color-surface)]/70 /70 backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-white/20 dark:border-white/10 relative overflow-hidden">
+                          <div class="bg-[var(--color-surface)] backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-[var(--glass-border)] relative overflow-hidden">
                               <div class="flex items-center justify-between mb-6">
                                   <h3 class="text-sm uppercase font-bold text-slate-500 tracking-wider" data-i18n="tab_logs">System Activity Logs</h3>
                                   <button onclick="loadLogs()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold transition-colors">
@@ -2000,86 +2182,86 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
               </div>
 
               <!-- Save Bar (Docked to bottom of main content) -->
-              <div class="shrink-0 bg-[var(--color-surface)]  border-t border-slate-200 dark:border-darkborder p-4 flex justify-between md:justify-end items-center z-20 mobile-save-bar">
+              <div class="shrink-0 glass-save-bar px-4 py-3 md:px-10 flex justify-between md:justify-end items-center z-20 mobile-save-bar">
                   <span id="save-status" class="text-sm font-bold text-slate-500 md:me-4"></span>
-                  <button onclick="doSave()" class="native-press px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg hover:opacity-90 transition-opacity" data-i18n="save_btn">Save Config</button>
+                  <button onclick="doSave()" class="native-press px-7 py-2.5 text-white font-bold rounded-xl text-sm" data-i18n="save_btn">Save Config</button>
               </div>
           </main>
 
-          <!-- BOTTOM NAV (Mobile) -->
-          <nav class="md:hidden w-full mobile-bottom-nav flex justify-around items-center z-30 shrink-0" style="height:calc(4rem + env(safe-area-inset-bottom, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);">
-              <button onclick="switchTab('overview')" id="mob-tab-overview" class="mobile-tab-item mobile-nav-item active flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_overview">Dashboard</span>
+          <!-- BOTTOM NAV (Mobile) — Scrollable Glass Dock -->
+          <nav class="md:hidden w-full mobile-bottom-nav flex items-center gap-1 px-2 overflow-x-auto no-scrollbar z-30 shrink-0" style="height:calc(4.15rem + env(safe-area-inset-bottom, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);" aria-label="Mobile Navigation">
+              <button onclick="switchTab('overview')" id="mob-tab-overview" class="mobile-tab-item mobile-nav-item active flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_overview">Dashboard</span>
               </button>
-              <button onclick="switchTab('info')" id="mob-tab-info" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_info">Endpoints</span>
+              <button onclick="switchTab('info')" id="mob-tab-info" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_info">Endpoints</span>
               </button>
-              <button onclick="switchTab('network')" id="mob-tab-network" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_status">Metrics</span>
+              <button onclick="switchTab('network')" id="mob-tab-network" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_status">Metrics</span>
               </button>
-              <button onclick="switchTab('settings')" id="mob-tab-settings" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_settings">System</span>
+              <button onclick="switchTab('settings')" id="mob-tab-settings" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_settings">System</span>
               </button>
-              <button onclick="switchTab('advanced')" id="mob-tab-advanced" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_adv">Advanced</span>
+              <button onclick="switchTab('advanced')" id="mob-tab-advanced" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_adv">Advanced</span>
               </button>
-              <button onclick="switchTab('logs')" id="mob-tab-logs" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_logs">Logs</span>
+              <button onclick="switchTab('logs')" id="mob-tab-logs" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_logs">Logs</span>
               </button>
-              <button onclick="switchTab('users')" id="mob-tab-users" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_users">Clients</span>
+              <button onclick="switchTab('users')" id="mob-tab-users" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_users">Clients</span>
               </button>
-              <button onclick="switchTab('help')" id="mob-tab-help" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center w-full h-full text-slate-400">
-                  <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                  <span class="text-[10px] font-bold" data-i18n="tab_help">Help</span>
+              <button onclick="switchTab('help')" id="mob-tab-help" class="mobile-tab-item mobile-nav-item flex flex-col items-center justify-center min-w-[68px] shrink-0 px-2 h-14 text-[var(--color-text-muted)]">
+                  <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                  <span class="text-[10px] font-semibold whitespace-nowrap" data-i18n="tab_help">Help</span>
               </button>
           </nav>
       </div>
 
-      <!-- Toast Notification -->
-      <div id="copy-toast" class="fixed top-20 md:top-10 left-1/2 -translate-x-1/2 bg-slate-800 dark:bg-[var(--color-surface)] text-white dark:text-slate-900 px-6 py-3 rounded-full shadow-2xl font-bold text-sm z-50 transition-all transform -translate-y-20 opacity-0 pointer-events-none">
+      <!-- Toast Notification (High-contrast glass pill in both light & dark modes) -->
+      <div id="copy-toast" class="fixed top-20 md:top-10 left-1/2 -translate-x-1/2 px-6 py-3 rounded-2xl shadow-2xl font-bold text-sm z-[120] transition-all transform -translate-y-20 opacity-0 pointer-events-none" style="background: rgba(15, 23, 42, 0.94); color: #F8FAFC; border: 1px solid rgba(139, 92, 246, 0.45); backdrop-filter: blur(14px);">
           <span data-i18n="copied">Copied!</span>
       </div>
-      <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 px-5 py-3 text-white rounded-xl text-sm font-bold shadow-xl transition-opacity duration-300 pointer-events-none z-50 opacity-0"></div>
+      <div id="toast" class="fixed bottom-24 md:bottom-10 left-1/2 -translate-x-1/2 px-5 py-3 text-white rounded-2xl text-sm font-bold shadow-xl transition-opacity duration-300 pointer-events-none z-[120] opacity-0"></div>
 
       <!-- Confirm Modal -->
-      <div id="confirm-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
-          <div class="bg-[var(--color-surface)] rounded-3xl p-8 max-w-sm w-full shadow-2xl border border-slate-200 dark:border-darkborder relative">
+      <div id="confirm-modal" class="fixed inset-0 bg-black/65 backdrop-blur-md z-[100] hidden items-center justify-center p-4">
+          <div class="modal-glass rounded-3xl p-8 max-w-sm w-full shadow-2xl border border-[var(--glass-border)] relative">
               <div class="flex flex-col items-center text-center">
-                  <div class="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-4">
+                  <div class="w-16 h-16 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center mb-4">
                       <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>
                   </div>
-                  <h3 id="confirm-modal-title" class="text-lg font-bold text-slate-800 dark:text-white mb-2"></h3>
-                  <p id="confirm-modal-msg" class="text-sm text-slate-500 dark:text-slate-400 mb-6"></p>
+                  <h3 id="confirm-modal-title" class="text-lg font-bold text-[var(--color-text)] mb-2"></h3>
+                  <p id="confirm-modal-msg" class="text-sm text-[var(--color-text-muted)] mb-6"></p>
                   <div class="flex gap-3 w-full">
-                      <button onclick="confirmModalResolve(false)" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">انصراف</button>
-                      <button onclick="confirmModalResolve(true)" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white font-bold text-sm hover:bg-red-600 transition-colors cursor-pointer">تایید</button>
+                      <button id="confirm-modal-cancel" onclick="confirmModalResolve(false)" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 text-[var(--color-text)] font-bold text-sm hover:opacity-90 transition-all cursor-pointer" data-i18n="btn_cancel">Cancel</button>
+                      <button id="confirm-modal-ok" onclick="confirmModalResolve(true)" class="flex-1 px-4 py-2.5 rounded-xl bg-red-500 text-white font-bold text-sm hover:bg-red-600 transition-colors cursor-pointer">Confirm</button>
                   </div>
               </div>
           </div>
       </div>
 
-      <!-- QR Code Modal (Enhanced) -->
-      <div id="qr-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
-          <div class="bg-[var(--color-surface)]  rounded-3xl p-8 max-w-sm w-full shadow-2xl border border-slate-200 dark:border-darkborder relative">
-              <button onclick="closeQRModal()" class="absolute top-4 end-4 text-slate-400 hover:text-slate-800 dark:hover:text-white">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      <!-- QR Code Modal (Enhanced — Always Crisp White Scan Surface) -->
+      <div id="qr-modal" class="fixed inset-0 bg-black/65 backdrop-blur-md z-[100] hidden items-center justify-center p-4">
+          <div class="modal-glass rounded-3xl p-8 max-w-sm w-full shadow-2xl border border-[var(--glass-border)] relative">
+              <button onclick="closeQRModal()" class="absolute top-4 end-4 p-1.5 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/10 transition-colors" aria-label="Close QR Modal">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
               </button>
               <div class="text-center mb-6">
-                  <h3 id="qr-modal-title" class="text-xl font-bold text-slate-800 dark:text-white" data-i18n="qr_title">Scan to Connect</h3>
-                  <p class="text-xs text-slate-500 mt-1" data-i18n="qr_subtitle">Scan with your V-Core or T-Core client</p>
+                  <h3 id="qr-modal-title" class="text-xl font-bold text-[var(--color-text)]" data-i18n="qr_title">Scan to Connect</h3>
+                  <p class="text-xs text-[var(--color-text-muted)] mt-1" data-i18n="qr_subtitle">Scan with your V-Core or T-Core client</p>
               </div>
-              <div class="bg-[var(--color-surface)] p-4 rounded-2xl shadow-inner border border-slate-100 mb-4">
-                  <img id="qr-modal-img" src="" alt="QR Code" class="w-full aspect-square object-contain">
+              <div class="qr-scan-frame p-4 rounded-2xl shadow-inner mb-4 mx-auto w-fit">
+                  <img id="qr-modal-img" src="" alt="QR Code" class="w-56 h-56 aspect-square object-contain">
               </div>
-              <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl break-all text-xs font-mono text-slate-600 dark:text-slate-400 max-h-24 overflow-auto border border-slate-200 dark:border-darkborder" id="qr-modal-link"></div>
+              <div class="bg-[var(--glass-input)] p-3 rounded-xl break-all text-xs font-mono text-[var(--color-text-muted)] max-h-24 overflow-auto border border-[var(--glass-border)]" id="qr-modal-link"></div>
           </div>
       </div>
 
@@ -2842,6 +3024,8 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
               });
               const statTrafficEl = document.getElementById('stat-total-traffic');
               if (statTrafficEl && statTrafficEl.textContent.trim() === '0 GB') statTrafficEl.textContent = '0 ' + gbUnit;
+              const confirmOkBtn = document.getElementById('confirm-modal-ok');
+              if (confirmOkBtn) confirmOkBtn.textContent = lang === 'fa' ? 'تایید' : 'Confirm';
           }
           function toggleLang() {
               lang = lang === 'fa' ? 'en' : 'fa';
@@ -4135,6 +4319,10 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   _confirmResolve = resolve;
                   document.getElementById('confirm-modal-title').innerText = title;
                   document.getElementById('confirm-modal-msg').innerText = msg;
+                  const cancelBtn = document.getElementById('confirm-modal-cancel');
+                  const okBtn = document.getElementById('confirm-modal-ok');
+                  if (cancelBtn) cancelBtn.textContent = lang === 'fa' ? 'انصراف' : 'Cancel';
+                  if (okBtn) okBtn.textContent = lang === 'fa' ? 'تایید' : 'Confirm';
                   const m = document.getElementById('confirm-modal');
                   m.classList.remove('hidden');
                   m.classList.add('flex');
@@ -4151,7 +4339,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
               const toast = document.getElementById('toast');
               if (!toast) return;
               const colors = { success: 'bg-emerald-600', error: 'bg-red-600', info: 'bg-primary' };
-              toast.className = 'fixed bottom-10 left-1/2 -translate-x-1/2 px-5 py-3 text-white rounded-xl text-sm font-bold shadow-xl transition-opacity duration-300 pointer-events-none z-50 ' + (colors[type] || colors.info);
+              toast.className = 'fixed bottom-24 md:bottom-10 left-1/2 -translate-x-1/2 px-5 py-3 text-white rounded-2xl text-sm font-bold shadow-xl transition-opacity duration-300 pointer-events-none z-[120] ' + (colors[type] || colors.info);
               toast.innerText = msg;
               toast.style.opacity = '1';
               setTimeout(() => { toast.style.opacity = '0'; }, 2500);
