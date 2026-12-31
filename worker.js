@@ -36,8 +36,6 @@ import {
     buildSingBoxJsonProfile,
     buildVJsonProfile,
 } from "./src/subs/generators.js";
-import { getPortalHtml } from "./src/portalHtml.js";
-import { getSubscriptionHtml } from "./src/subscriptionHtml.js";
 
 function resolveSubscriptionTarget(reqPath, routeBase, url, sysConfig) {
     let targetSub = url.searchParams.get("sub") || url.searchParams.get("user") || url.searchParams.get("token") || url.searchParams.get("id");
@@ -101,7 +99,10 @@ async function renderSubscriberPortal(request, url, targetUser, clientHost, env)
         } catch (e) {}
     }
     if (!html) {
-        html = getSubscriptionHtml();
+        try {
+            const resp = await fetchT(env.SUBSCRIPTION_CDN_URL || "https://cdn.jsdelivr.net/gh/itsyebekhe/nahan@main/subscription.html", {}, 4000);
+            if (resp.ok) html = await resp.text();
+        } catch (e) {}
     }
     if (!html && env.ASSETS) {
         try {
@@ -326,9 +327,11 @@ export default {
                         if (assetResp.status < 400) return assetResp;
                     } catch (e) {}
                 }
-                return new Response(getPortalHtml(), {
-                    headers: { "Content-Type": "text/html; charset=utf-8" },
-                });
+                try {
+                    const resp = await fetchT(env.PORTAL_URL || "https://cdn.jsdelivr.net/gh/itsyebekhe/nahan@main/index.html", {}, 4000);
+                    if (resp.ok) return new Response(await resp.text(), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+                } catch (e) {}
+                return new Response(null, { status: 404 });
             }
 
             if (!isTelemetryStream && !isAuthorizedRoute) {
