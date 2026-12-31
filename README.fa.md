@@ -8,6 +8,17 @@
 
 ---
 
+## 🚀 نصب یک‌کلیکه
+
+1. ابتدا این مخزن را **Fork** کنید.
+2. از روی فورک خودتان نصب کنید:
+
+[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/itsyebekhe/nahan)
+
+برای **Cloudflare Pages**: پروژه Pages بسازید، مخزن فورک‌شده را وصل کنید، Root directory را `pages` بگذارید و بایندینگ D1 با نام `IOT_DB` اضافه کنید. داشبورد کنار کد قرار نمی‌گیرد و ریموت لود می‌شود.
+
+---
+
 ## 🌟 قابلیت‌های کلیدی
 
 - **⚡ پشتیبانی همزمان از VLESS و Trojan**: ارتباط سریع مبتنی بر وب‌سوکت و سوکت‌های خام کلودفلر (`cloudflare:sockets`) با مدیریت داده‌های زودهنگام (Early Data).
