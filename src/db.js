@@ -11,7 +11,13 @@ import {
     NAHAN_RUNNER_LEASE_TTL_MS,
 } from "./config.js";
 
+function resolveDb(env) {
+    if (env && !env.IOT_DB && env.DB) env.IOT_DB = env.DB;
+    return env;
+}
+
 export async function d1Init(env) {
+    env = resolveDb(env);
     if (env.IOT_DB && !env.IOT_DB_INITIALIZED) {
         try {
             await env.IOT_DB.prepare(
@@ -25,6 +31,7 @@ export async function d1Init(env) {
 }
 
 export async function d1Get(env, key) {
+    env = resolveDb(env);
     if (!env || !env.IOT_DB) return null;
     await d1Init(env);
     try {
@@ -39,6 +46,7 @@ export async function d1Get(env, key) {
 }
 
 export async function d1Put(env, key, value) {
+    env = resolveDb(env);
     if (!env || !env.IOT_DB) return;
     await d1Init(env);
     try {
@@ -51,6 +59,7 @@ export async function d1Put(env, key, value) {
 }
 
 export async function cachedD1Put(env, key, value) {
+    env = resolveDb(env);
     await d1Put(env, key, value);
     if (key === "sys_config") state.sysConfigCacheTime = 0;
     else if (key === "sys_usage") state.sysUsageCacheTime = 0;
@@ -58,6 +67,7 @@ export async function cachedD1Put(env, key, value) {
 }
 
 export async function d1PutStrict(env, key, value) {
+    env = resolveDb(env);
     if (!env || !env.IOT_DB) throw new Error("d1-unavailable");
     await d1Init(env);
     await env.IOT_DB.prepare(
@@ -73,6 +83,7 @@ export async function acquireNahanRunnerLock(
     intervalMs,
     lockGroup = "nahan-relay",
 ) {
+    env = resolveDb(env);
     const physicalKey = "nahan_lock:" + String(lockGroup || "nahan-relay");
     const scheduleKey = "nahan_runner_last_" + String(jobKey || "job");
     let lease = null;
@@ -134,6 +145,7 @@ export async function acquireNahanRunnerLock(
 }
 
 export async function refreshNahanRunnerLease(env, lease) {
+    env = resolveDb(env);
     try {
         if (!lease || !env || !env.IOT_DB) return false;
         const nextUntil = Date.now() + NAHAN_RUNNER_LEASE_TTL_MS;
@@ -151,6 +163,7 @@ export async function refreshNahanRunnerLease(env, lease) {
 }
 
 export async function releaseNahanRunnerLock(env, lease) {
+    env = resolveDb(env);
     try {
         if (lease && env && env.IOT_DB) {
             await env.IOT_DB.prepare(
@@ -206,6 +219,7 @@ let sysUsageLoading = null;
 let backupIpLoading = null;
 
 export async function loadSysConfig(env, ctx = null) {
+    env = resolveDb(env);
     const now = Date.now();
     if (env.IOT_DB) {
         if (now - state.sysConfigCacheTime > CACHE_TTL_CONFIG) {
@@ -282,6 +296,7 @@ export async function loadSysConfig(env, ctx = null) {
 }
 
 export async function logActivity(env, type, detail) {
+    env = resolveDb(env);
     if (!env || !env.IOT_DB) return;
     try {
         const ts = new Date().toISOString();
@@ -295,6 +310,7 @@ export async function logActivity(env, type, detail) {
 }
 
 export async function handleLogs(request, env, isAuthorizedFn) {
+    env = resolveDb(env);
     try {
         if (request.method === "POST") {
             const data = await request.json();
