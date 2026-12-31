@@ -1,0 +1,4 @@
+worker.decoded.js
+.wrangler/
+node_modules/
+*.log
