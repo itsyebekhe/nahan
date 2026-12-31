@@ -19,10 +19,9 @@ const DEFAULT_SINGBOX_TEMPLATE = {
   log: { level: "info", timestamp: true },
   dns: {
     servers: [
-      { tag: "google", address: "tls://8.8.8.8", detour: "select" },
-      { tag: "local", address: "223.5.5.5", detour: "direct" }
+      { tag: "google", type: "tls", server: "8.8.8.8", detour: "select" },
+      { tag: "local", type: "udp", server: "223.5.5.5", detour: "direct" }
     ],
-    rules: [{ outbound: ["any"], server: "local" }],
     final: "google",
     strategy: "prefer_ipv4",
     optimistic: true,
@@ -37,7 +36,8 @@ const DEFAULT_SINGBOX_TEMPLATE = {
       { action: "route", outbound: "select" }
     ],
     final: "select",
-    auto_detect_interface: true
+    auto_detect_interface: true,
+    default_domain_resolver: "local"
   },
   experimental: {
     cache_file: { enabled: true, path: "cache.db", store_dns: true },
