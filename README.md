@@ -228,3 +228,9 @@ A preconfigured workflow is included in [`.github/workflows/encode.yml`](.github
 ## 📄 License
 
 Distributed under the MIT License.
+
+## Front page and loader
+
+- The worker front page no longer shows project docs; it serves a regular site under the worker's own address. Change it from the panel via `maintenanceHost`; comma-separate several sites for random selection. Default: Ubuntu.
+- `loader/worker.js` is a neutral bootstrap: the main bundle ships encoded inside it, with no protocol strings in plain text. Dashboard and pages still load from CDN.
+- Rebuild the loader with: `node tools/build-loader.mjs`
