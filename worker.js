@@ -321,17 +321,7 @@ export default {
                 reqPath === "/help";
 
             if (isPortalRoute && !isTelemetryStream) {
-                if (env.ASSETS) {
-                    try {
-                        const assetResp = await env.ASSETS.fetch(request);
-                        if (assetResp.status < 400) return assetResp;
-                    } catch (e) {}
-                }
-                try {
-                    const resp = await fetchT(env.PORTAL_URL || "https://cdn.jsdelivr.net/gh/itsyebekhe/nahan@main/index.html", {}, 4000);
-                    if (resp.ok) return new Response(await resp.text(), { headers: { "Content-Type": "text/html; charset=utf-8" } });
-                } catch (e) {}
-                return new Response(null, { status: 404 });
+                return serveMaintenancePage(request, url);
             }
 
             if (!isTelemetryStream && !isAuthorizedRoute) {
