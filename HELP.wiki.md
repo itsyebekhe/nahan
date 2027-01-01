@@ -137,3 +137,43 @@ To link satellite nodes to your hub panel:
 
 #### Subscription shows empty list
 - Verify that the subscriber's quota has not expired or exceeded total traffic. Check status via `/sync/api/users?id=<USER_ID>`.
+
+---
+
+## 8. Front page (cover site)
+
+The worker front page shows no project docs. It serves a regular site under the worker's own address, so it looks like an ordinary website from outside.
+
+- Change it from the panel via `maintenanceHost`.
+- Comma-separate several sites; one is picked at random per visitor.
+- Example: `https://www.ubuntu.com, https://example.com`
+- Default: Ubuntu.
+
+## 9. Loader
+
+`loader/worker.js` is the loader build: a neutral bootstrap with the main bundle encoded inside it, so no protocol strings appear in plain text. The dashboard and subscription page still load from CDN (GitHub/jsDelivr) and are never bundled beside the worker code.
+
+- Rebuild: `node tools/build-loader.mjs`
+- Minified bundle: `node tools/build-min.mjs` → `worker.min.js`
+- Note: Cloudflare forbids downloading and executing code at runtime, which is why the bundle ships inside the loader.
+
+## 10. Deploy on Workers and Pages
+
+### Workers
+1. Fork the project.
+2. Create a Worker in Cloudflare and use `loader/worker.js` (or `worker.min.js`).
+3. Create a D1 database and bind it as `IOT_DB`.
+4. Change the secret panel route (`apiRoute`) and password from the panel.
+
+### Pages
+1. Fork the project.
+2. Create a Pages project from your fork; root directory: `pages`
+3. Add the D1 binding named `IOT_DB` and redeploy.
+4. If the project is blocked, new code will not unblock it; create a fresh project with a neutral name.
+
+## 11. Error 1101 and account blocks
+
+- Error 1101 means the worker crashed at runtime or the account is restricted.
+- To tell which: deploy a minimal worker (`return new Response("ok")`) on the same account. If it also returns 1101, the account is the problem, not the code.
+- For a blocked account, email `abusereply@cloudflare.com` or use a fresh account.
+- Smaller bundle, remote dashboard, and neutral naming reduce block risk.
